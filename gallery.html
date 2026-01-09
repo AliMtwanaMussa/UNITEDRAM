@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gallery - United Ram Construction Company LTD</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Construction Html5 Template">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="Themefisher">
+  <meta name="generator" content="Themefisher Constra HTML Template v1.0">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animate-css/animate.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/lightgallery/css/lightgallery.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+  <!-- Icon Font Stylesheet -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Gallery Page Styles */
+    .gallery-section {
+      padding: 80px 0;
+      background: #f9f9f9;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .gallery-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .gallery-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #ff8a00;
+      border-radius: 2px;
+    }
+
+    .gallery-subtitle {
+      color: #666;
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Gallery Filter */
+    .gallery-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid #eee;
+      padding: 10px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      color: #555;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,138,0,0.1), transparent);
+      transition: left 0.5s;
+      z-index: -1;
+    }
+
+    .filter-btn:hover::before {
+      left: 100%;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #ff8a00;
+      color: white;
+      border-color: #ff8a00;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.4s ease;
+      height: 300px;
+      background: #fff;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 25px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-category {
+      color: #ff8a00;
+      font-weight: 600;
+      font-size: 14px;
+      background: rgba(255, 138, 0, 0.1);
+      padding: 5px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .gallery-item-title {
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .gallery-item-description {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gallery-date {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gallery-status {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-weight: 600;
+    }
+
+    .status-completed {
+      background: rgba(76, 175, 80, 0.2);
+      color: #4CAF50;
+    }
+
+    .status-progress {
+      background: rgba(33, 150, 243, 0.2);
+      color: #2196F3;
+    }
+
+    .status-proposed {
+      background: rgba(255, 152, 0, 0.2);
+      color: #FF9800;
+    }
+
+    .view-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: #ff8a00;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .view-btn {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .view-btn:hover {
+      background: #e67e00;
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 0 5px 20px rgba(230, 126, 0, 0.4);
+    }
+
+    /* Load More Button */
+    .load-more-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .load-more-btn {
+      background: #ff8a00;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+    }
+
+    .load-more-btn:hover {
+      background: #e67e00;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(230, 126, 0, 0.4);
+    }
+
+    .load-more-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-content {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      height: 90vh;
+      margin: 5vh auto;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 138, 0, 0.9);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      background: #e67e00;
+      transform: rotate(90deg);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      background: rgba(255, 138, 0, 0.9);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: #e67e00;
+      transform: scale(1.1);
+    }
+
+    .lightbox-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 60px 20px;
+    }
+
+    .lightbox-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      padding: 30px;
+      color: white;
+    }
+
+    .lightbox-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lightbox-category {
+      color: #ff8a00;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: inline-block;
+      background: rgba(255, 138, 0, 0.1);
+      padding: 5px 15px;
+      border-radius: 20px;
+    }
+
+    .lightbox-description {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .lightbox-thumb {
+      width: 80px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 5px;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-thumb:hover,
+    .lightbox-thumb.active {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* Statistics Section */
+    .stats-section {
+      background: linear-gradient(135deg, #ff8a00 0%, #e67e00 100%);
+      padding: 60px 0;
+      margin: 80px 0;
+      color: white;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* Video Gallery Section */
+    .video-gallery {
+      padding: 60px 0;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .video-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      height: 250px;
+    }
+
+    .video-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .video-thumbnail {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 138, 0, 0.9);
+      color: white;
+      border: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .video-play-btn:hover {
+      background: #e67e00;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      padding: 20px;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+      
+      .gallery-title {
+        font-size: 36px;
+      }
+      
+      .lightbox-content {
+        width: 95%;
+        height: 80vh;
+        margin: 10vh auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .gallery-title {
+        font-size: 32px;
+      }
+      
+      .gallery-filter {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+      }
+      
+      .stats-section .row > div {
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-title {
+        font-size: 28px;
+      }
+      
+      .gallery-item {
+        height: 250px;
+      }
+      
+      .lightbox-content {
+        height: 70vh;
+        margin: 15vh auto;
+      }
+      
+      .lightbox-title {
+        font-size: 20px;
+      }
+    }
+
+    /* Animation for gallery items */
+    @keyframes itemFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gallery-item {
+      animation: itemFadeIn 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+    .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+    .gallery-item:nth-child(7) { animation-delay: 0.7s; }
+    .gallery-item:nth-child(8) { animation-delay: 0.8s; }
+    .gallery-item:nth-child(9) { animation-delay: 0.9s; }
+    .gallery-item:nth-child(10) { animation-delay: 1.0s; }
+  </style>
+</head>
+<body>
+  <div class="body-inner">
+
+    <!-- Topbar Start -->
+    <div class="container-fluid topbar px-0 d-none d-lg-block">
+      <div class="container px-0">
+        <div class="row gx-0 align-items-center" style="height: 45px;">
+          <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+            <div class="d-flex flex-wrap">
+              <a href="#" class="text-top me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Mchina Mwanzo</a>
+              <a href="#" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i> +255 777 505 033</a>
+              <a href="#" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>info@unitedram.com</a>
+            </div>
+          </div>
+          <div class="col-lg-4 text-center text-lg-end">
+            <div class="d-flex align-items-center justify-content-end">
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-facebook-f text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-twitter text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-instagram text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-linkedin-in text-white"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid sticky-top px-0">
+      <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;"></div>
+      <div class="container px-0">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+          <a href="index.html" class="navbar-brand p-0">
+            <img src="img/logo.png" alt="Logo" style="width: 200px; height: 50px;">
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Home</a>
+              <a href="about.html" class="nav-item nav-link">About</a>
+              <a href="service.html" class="nav-item nav-link">Services</a>
+              <a href="project.html" class="nav-item nav-link">Projects</a>
+              <a href="gallery.html" class="nav-item nav-link active">Gallery</a>
+              <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                <div class="dropdown-menu m-0">
+                  <a href="blog.html" class="dropdown-item">Our Blog</a>
+                  <a href="team.html" class="dropdown-item">Our Team</a>
+                  <a href="404.html" class="dropdown-item">404 Page</a>
+                </div>
+              </div>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+            <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+              <button class="btn btn-primary btn-md-square mx-2" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search"></i></button>
+              <a href="#" class="btn btn-primary rounded-pill text-white py-2 px-4 ms-2 flex-wrap flex-sm-shrink-0">Start With Us</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- Navbar & Hero End -->
+
+    <!-- Modal Search Start -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h4 class="modal-title mb-0" id="exampleModalLabel">Search by keyword</h4>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body d-flex align-items-center">
+            <div class="input-group w-75 mx-auto d-flex">
+              <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+              <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Search End -->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+      <div class="bg-breadcrumb-single"></div>
+      <div class="container text-center py-5" style="max-width: 900px;">
+        <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Project Gallery</h4>
+        <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="#">Pages</a></li>
+          <li class="breadcrumb-item active text-primary">Gallery</li>
+        </ol>    
+      </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <div class="container">
+        <div class="gallery-header">
+          <h1 class="gallery-title">Our Project Gallery</h1>
+          <p class="gallery-subtitle">Explore our construction projects through high-quality images showcasing our workmanship, innovation, and dedication to excellence.</p>
+        </div>
+
+        <!-- Gallery Filter -->
+        <div class="gallery-filter">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="education">Education</button>
+          <button class="filter-btn" data-filter="government">Government</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="healthcare">Healthcare/Livestock</button>
+          <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+          <button class="filter-btn" data-filter="residential">Residential</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Gallery items will be loaded dynamically -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-container">
+          <button class="load-more-btn" id="load-more-btn">
+            <span>Load More Projects</span>
+            <div class="loading-spinner" id="loading-spinner"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number" id="projects-count">0</span>
+              <span class="stat-label">Completed Projects</span>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number" id="photos-count">0</span>
+              <span class="stat-label">Project Photos</span>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number" id="years-count">0</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="stat-item">
+              <span class="stat-number" id="clients-count">0</span>
+              <span class="stat-label">Happy Clients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Gallery Section -->
+    <section class="video-gallery">
+      <div class="container">
+        <div class="gallery-header">
+          <h1 class="gallery-title">Project Videos</h1>
+          <p class="gallery-subtitle">Watch our construction projects come to life through these video highlights showcasing our work process and results.</p>
+        </div>
+        
+        <div class="video-grid" id="video-grid">
+          <!-- Video items will be loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal">
+      <div class="lightbox-content">
+        <button class="lightbox-close" id="lightbox-close">
+          <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="lightbox-nav">
+          <button class="lightbox-prev" id="lightbox-prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="lightbox-next" id="lightbox-next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        
+        <img class="lightbox-main-img" id="lightbox-main-img" src="" alt="">
+        
+        <div class="lightbox-info">
+          <h2 class="lightbox-title" id="lightbox-title"></h2>
+          <span class="lightbox-category" id="lightbox-category"></span>
+          <p class="lightbox-description" id="lightbox-description"></p>
+          
+          <div class="lightbox-thumbs" id="lightbox-thumbs">
+            <!-- Thumbnails will be added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+      <div class="container py-5">
+        <div class="row g-5">
+          <!-- Newsletter -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Newsletter</h4>
+              <p class="mb-3">
+                Subscribe to receive updates on our latest construction projects,
+                services, and company news.
+              </p>
+              <div class="position-relative mx-auto rounded-pill">
+                <input class="form-control rounded-pill w-100 py-3 ps-4 pe-5"
+                       type="text" placeholder="Enter your email">
+                <button type="button"
+                        class="btn btn-primary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2">
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explore -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Explore</h4>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Home</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> About Us</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Our Services</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Latest Projects</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Gallery</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> FAQs</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Contact Us</a>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Contact Info</h4>
+              <a href="#">
+                <i class="fa fa-map-marker-alt me-2"></i>
+                Mchina Mwanzo – Kidundo 
+              </a>
+              <a href="mailto:info@unitedram.com">
+                <i class="fas fa-envelope me-2"></i>
+                info@unitedram.com
+              </a>
+              <a href="tel:+255777412337">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 412 337
+              </a>
+              <a href="tel:+255777505033">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 505 033
+              </a>
+              <a href="tel:+255777988498" class="mb-3">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 988 498
+              </a>
+              <div class="d-flex align-items-center">
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-0" href="#">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Post / Projects -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item-post d-flex flex-column">
+              <h4 class="text-white mb-4">Recent Projects</h4>
+              <div class="d-flex flex-column mb-3">
+                <p class="text-uppercase text-primary mb-2">Construction</p>
+                <a href="gallery.html" class="text-body">
+                  View Our Project Gallery
+                </a>
+              </div>
+              <div class="d-flex flex-column mb-3">
+                <p class="text-uppercase text-primary mb-2">Video Gallery</p>
+                <a href="gallery.html" class="text-body">
+                  Watch Project Videos
+                </a>
+              </div>
+              <div class="footer-btn text-start">
+                <a href="project.html" class="btn btn-light rounded-pill px-4">
+                  View All Projects <i class="fa fa-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+        
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright py-4">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-a text-center text-md-start mb-md-0">
+            <span class="text-body"><a href="#" class="border-bottom text-primary"><i class="fas fa-copyright text-light me-2"></i>united ram</a>, All right reserved.</span>
+          </div>
+          <div class="col-md-a text-center text-md-end text-body">
+            Designed By <a class="border-bottom text-primary" href="https://htmlcodex.com">HTML Codex</a> 
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Copyright End -->
+
+    <!-- Javascript Files -->
+    <script src="plugins/jQuery/jquery.min.js"></script>
+    <script src="plugins/bootstrap/bootstrap.min.js" defer></script>
+    <script src="plugins/slick/slick.min.js"></script>
+    <script src="plugins/slick/slick-animation.min.js"></script>
+    <script src="plugins/lightgallery/js/lightgallery.min.js"></script>
+
+    <!-- Template custom -->
+    <script src="js/script.js"></script>
+
+    <script>
+      // Gallery Data - Based on your projects
+      const galleryData = [
+        {
+          id: 1,
+          title: "Kizimkazi Secondary School",
+          category: "Education",
+          description: "Completion of construction of first floor two classrooms with modern facilities including plumbing, electrical and CCTV installations.",
+          date: "2024-2025",
+          status: "In Progress",
+          images: [
+            "img/card-1.png",
+            "img/card-2.jpg",
+            "img/card-3.jpg",
+            "img/card-4.jpg"
+          ],
+          tags: ["school", "education", "construction", "classrooms"]
+        },
+        {
+          id: 2,
+          title: "Tunguu Secondary School",
+          category: "Education",
+          description: "New construction of secondary school facility with modern infrastructure to serve the growing student population.",
+          date: "2024-2025",
+          status: "In Progress",
+          images: [
+            "img/card-2.jpg",
+            "img/card-3.jpg",
+            "img/card-4.jpg",
+            "img/card-5.jpg"
+          ],
+          tags: ["school", "education", "construction", "facility"]
+        },
+        {
+          id: 3,
+          title: "127 New Classrooms - South Regional Pemba",
+          category: "Education",
+          description: "Large-scale construction of 127 new classrooms, offices, laboratory, library and toilets with complete utilities.",
+          date: "2024-2025",
+          status: "In Progress",
+          images: [
+            "img/card-3.jpg",
+            "img/card-4.jpg",
+            "img/card-5.jpg",
+            "img/card-6.jpg"
+          ],
+          tags: ["classrooms", "education", "large-scale", "construction"]
+        },
+        {
+          id: 4,
+          title: "Gando Nzi Wengi Animal Karanteen",
+          category: "Healthcare/Livestock",
+          description: "Rehabilitation project including construction of paddocks, animal dip, and renovation of office buildings.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-4.jpg",
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg"
+          ],
+          tags: ["livestock", "karanteen", "rehabilitation", "animals"]
+        },
+        {
+          id: 5,
+          title: "Kisakasaka Animal Karanteen",
+          category: "Healthcare/Livestock",
+          description: "Rehabilitation and construction of animal quarantine facility with modern amenities and security systems.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg",
+            "img/card-1.png"
+          ],
+          tags: ["livestock", "karanteen", "facility", "construction"]
+        },
+        {
+          id: 6,
+          title: "ZSSF Malindi Car Parking",
+          category: "Commercial",
+          description: "Multi-story car parking building (B+G+2) with basement level, featuring advanced electrical, plumbing and ICT systems.",
+          date: "2023-2024",
+          status: "Completed",
+          images: [
+            "img/card-6.jpg",
+            "img/card-7.jpg",
+            "img/card-1.png",
+            "img/card-2.jpg"
+          ],
+          tags: ["parking", "commercial", "multi-story", "construction"]
+        },
+        {
+          id: 7,
+          title: "Bweni Sport & Business Facilities Phase I",
+          category: "Commercial",
+          description: "Construction of recreational and business facilities including swimming pool, football pitch, and children amusement rides.",
+          date: "2023-2024",
+          status: "Completed",
+          images: [
+            "img/card-7.jpg",
+            "img/card-1.png",
+            "img/card-2.jpg",
+            "img/card-3.jpg"
+          ],
+          tags: ["sports", "business", "facilities", "recreational"]
+        },
+        {
+          id: 8,
+          title: "Bweni Sport & Business Facilities Phase II",
+          category: "Commercial",
+          description: "Second phase development featuring additional sports facilities, generator house, and security systems.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-1.png",
+            "img/card-2.jpg",
+            "img/card-3.jpg",
+            "img/card-4.jpg"
+          ],
+          tags: ["sports", "business", "phase2", "development"]
+        },
+        {
+          id: 9,
+          title: "Zanzibar Airport Warehouse",
+          category: "Infrastructure",
+          description: "Proposed warehouse construction with complete substructure and superstructure works for airport logistics.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-2.jpg",
+            "img/card-3.jpg",
+            "img/card-4.jpg",
+            "img/card-5.jpg"
+          ],
+          tags: ["warehouse", "airport", "logistics", "infrastructure"]
+        },
+        {
+          id: 10,
+          title: "Kengeja Technical School Hostel",
+          category: "Residential",
+          description: "Student hostel construction to provide accommodation for technical school students with modern amenities.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-3.jpg",
+            "img/card-4.jpg",
+            "img/card-5.jpg",
+            "img/card-6.jpg"
+          ],
+          tags: ["hostel", "student", "accommodation", "residential"]
+        },
+        {
+          id: 11,
+          title: "Islamic Teachers College Hostel",
+          category: "Residential",
+          description: "Construction of two hostel buildings for student accommodation at the Islamic Teachers College.",
+          date: "TBD",
+          status: "Proposed",
+          images: [
+            "img/card-4.jpg",
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg"
+          ],
+          tags: ["hostel", "college", "student", "residential"]
+        },
+        {
+          id: 12,
+          title: "Tunguu Staff House (G+2)",
+          category: "Residential",
+          description: "Construction of ground plus two floors staff accommodation with 8 rooms and outdoor improvements.",
+          date: "2023",
+          status: "Completed",
+          images: [
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg",
+            "img/card-1.png"
+          ],
+          tags: ["staff house", "accommodation", "residential", "construction"]
+        }
+      ];
+
+      // Video Data
+      const videoData = [
+        {
+          id: 1,
+          title: "Construction Progress - Kizimkazi School",
+          category: "Education",
+          thumbnail: "img/card-1.png",
+          videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", // Replace with actual video URL
+          description: "Watch the construction progress of Kizimkazi Secondary School project."
+        },
+        {
+          id: 2,
+          title: "ZSSF Car Parking Project",
+          category: "Commercial",
+          thumbnail: "img/card-6.jpg",
+          videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", // Replace with actual video URL
+          description: "Timelapse video of Malindi multi-story car parking construction."
+        },
+        {
+          id: 3,
+          title: "Bweni Sports Facilities",
+          category: "Commercial",
+          thumbnail: "img/card-7.jpg",
+          videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", // Replace with actual video URL
+          description: "Aerial view of completed sports and business facilities at Bweni."
+        }
+      ];
+
+      // DOM Elements
+      const galleryGrid = document.getElementById('gallery-grid');
+      const videoGrid = document.getElementById('video-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const loadingSpinner = document.getElementById('loading-spinner');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const lightboxMainImg = document.getElementById('lightbox-main-img');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCategory = document.getElementById('lightbox-category');
+      const lightboxDescription = document.getElementById('lightbox-description');
+      const lightboxThumbs = document.getElementById('lightbox-thumbs');
+
+      // State Variables
+      let currentFilter = 'all';
+      let currentItems = 6; // Initial items to show
+      const itemsPerLoad = 6;
+      let currentGalleryItem = null;
+      let currentImageIndex = 0;
+
+      // Initialize Gallery
+      function initializeGallery() {
+        renderGallery();
+        renderVideoGallery();
+        updateStatistics();
+        setupEventListeners();
+      }
+
+      // Render Gallery Items
+      function renderGallery() {
+        galleryGrid.innerHTML = '';
+        
+        const filteredData = filterGalleryData();
+        const itemsToShow = filteredData.slice(0, currentItems);
+        
+        itemsToShow.forEach(item => {
+          const galleryItem = createGalleryItem(item);
+          galleryGrid.appendChild(galleryItem);
+        });
+        
+        // Update load more button
+        if (currentItems >= filteredData.length) {
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.innerHTML = '<span>No More Projects</span>';
+        } else {
+          loadMoreBtn.disabled = false;
+          loadMoreBtn.innerHTML = '<span>Load More Projects</span><div class="loading-spinner"></div>';
+        }
+      }
+
+      // Filter Gallery Data
+      function filterGalleryData() {
+        if (currentFilter === 'all') {
+          return galleryData;
+        }
+        return galleryData.filter(item => 
+          item.category.toLowerCase().includes(currentFilter.toLowerCase())
+        );
+      }
+
+      // Create Gallery Item HTML
+      function createGalleryItem(item) {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.setAttribute('data-id', item.id);
+        div.setAttribute('data-category', item.category.toLowerCase());
+        
+        // Determine status class
+        let statusClass = 'status-progress';
+        if (item.status === 'Completed') statusClass = 'status-completed';
+        if (item.status === 'Proposed') statusClass = 'status-proposed';
+        
+        div.innerHTML = `
+          <img src="${item.images[0]}" alt="${item.title}" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-category">${item.category}</span>
+            <h3 class="gallery-item-title">${item.title}</h3>
+            <p class="gallery-item-description">${item.description.substring(0, 80)}...</p>
+            <div class="gallery-meta">
+              <span class="gallery-date">
+                <i class="far fa-calendar"></i> ${item.date}
+              </span>
+              <span class="gallery-status ${statusClass}">${item.status}</span>
+            </div>
+          </div>
+          <button class="view-btn" data-id="${item.id}">
+            <i class="fas fa-expand"></i> View Gallery
+          </button>
+        `;
+        
+        return div;
+      }
+
+      // Render Video Gallery
+      function renderVideoGallery() {
+        videoGrid.innerHTML = '';
+        
+        videoData.forEach(video => {
+          const videoItem = document.createElement('div');
+          videoItem.className = 'video-item';
+          
+          videoItem.innerHTML = `
+            <img src="${video.thumbnail}" alt="${video.title}" class="video-thumbnail">
+            <button class="video-play-btn" data-video="${video.videoUrl}">
+              <i class="fas fa-play"></i>
+            </button>
+            <div class="video-title">${video.title}</div>
+          `;
+          
+          videoGrid.appendChild(videoItem);
+        });
+      }
+
+      // Update Statistics
+      function updateStatistics() {
+        const completedProjects = galleryData.filter(item => item.status === 'Completed').length;
+        const totalPhotos = galleryData.reduce((total, item) => total + item.images.length, 0);
+        
+        // Animate counting
+        animateCount('projects-count', completedProjects, 1000);
+        animateCount('photos-count', totalPhotos, 1500);
+        animateCount('years-count', 15, 2000); // Example: 15 years experience
+        animateCount('clients-count', 200, 2500); // Example: 200 happy clients
+      }
+
+      // Animate Number Counting
+      function animateCount(elementId, target, duration) {
+        const element = document.getElementById(elementId);
+        let start = 0;
+        const increment = target / (duration / 16); // 60fps
+        
+        const timer = setInterval(() => {
+          start += increment;
+          if (start >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(start);
+          }
+        }, 16);
+      }
+
+      // Setup Event Listeners
+      function setupEventListeners() {
+        // Filter buttons
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.getAttribute('data-filter');
+            currentItems = itemsPerLoad;
+            renderGallery();
+          });
+        });
+
+        // Load more button
+        loadMoreBtn.addEventListener('click', function() {
+          loadingSpinner.style.display = 'block';
+          loadMoreBtn.querySelector('span').style.opacity = '0.5';
+          
+          // Simulate loading delay
+          setTimeout(() => {
+            currentItems += itemsPerLoad;
+            renderGallery();
+            loadingSpinner.style.display = 'none';
+            loadMoreBtn.querySelector('span').style.opacity = '1';
+          }, 800);
+        });
+
+        // Gallery item click (view gallery)
+        galleryGrid.addEventListener('click', function(e) {
+          const viewBtn = e.target.closest('.view-btn');
+          const galleryItem = e.target.closest('.gallery-item');
+          
+          if (viewBtn || galleryItem) {
+            const itemId = viewBtn ? viewBtn.getAttribute('data-id') : galleryItem.getAttribute('data-id');
+            openLightbox(itemId);
+          }
+        });
+
+        // Lightbox controls
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', showPrevImage);
+        lightboxNext.addEventListener('click', showNextImage);
+
+        // Close lightbox on outside click
+        lightboxModal.addEventListener('click', function(e) {
+          if (e.target === lightboxModal) {
+            closeLightbox();
+          }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+          if (lightboxModal.style.display === 'block') {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrevImage();
+            if (e.key === 'ArrowRight') showNextImage();
+          }
+        });
+
+        // Video play buttons
+        videoGrid.addEventListener('click', function(e) {
+          const playBtn = e.target.closest('.video-play-btn');
+          if (playBtn) {
+            const videoUrl = playBtn.getAttribute('data-video');
+            openVideoModal(videoUrl);
+          }
+        });
+      }
+
+      // Open Lightbox
+      function openLightbox(itemId) {
+        currentGalleryItem = galleryData.find(item => item.id === parseInt(itemId));
+        currentImageIndex = 0;
+        
+        if (currentGalleryItem) {
+          updateLightbox();
+          lightboxModal.style.display = 'block';
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      // Update Lightbox Content
+      function updateLightbox() {
+        const item = currentGalleryItem;
+        const image = item.images[currentImageIndex];
+        
+        lightboxMainImg.src = image;
+        lightboxTitle.textContent = item.title;
+        lightboxCategory.textContent = item.category;
+        lightboxDescription.textContent = item.description;
+        
+        // Update thumbnails
+        lightboxThumbs.innerHTML = '';
+        item.images.forEach((img, index) => {
+          const thumb = document.createElement('img');
+          thumb.src = img;
+          thumb.className = `lightbox-thumb ${index === currentImageIndex ? 'active' : ''}`;
+          thumb.alt = `Thumbnail ${index + 1}`;
+          thumb.addEventListener('click', () => {
+            currentImageIndex = index;
+            updateLightbox();
+          });
+          lightboxThumbs.appendChild(thumb);
+        });
+        
+        // Update navigation buttons
+        lightboxPrev.style.visibility = currentImageIndex === 0 ? 'hidden' : 'visible';
+        lightboxNext.style.visibility = currentImageIndex === item.images.length - 1 ? 'hidden' : 'visible';
+      }
+
+      // Show Previous Image
+      function showPrevImage() {
+        if (currentGalleryItem && currentImageIndex > 0) {
+          currentImageIndex--;
+          updateLightbox();
+        }
+      }
+
+      // Show Next Image
+      function showNextImage() {
+        if (currentGalleryItem && currentImageIndex < currentGalleryItem.images.length - 1) {
+          currentImageIndex++;
+          updateLightbox();
+        }
+      }
+
+      // Close Lightbox
+      function closeLightbox() {
+        lightboxModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        currentGalleryItem = null;
+      }
+
+      // Open Video Modal (simplified - would need actual video modal implementation)
+      function openVideoModal(videoUrl) {
+        // For now, just open the video in a new tab
+        window.open(videoUrl, '_blank');
+        
+        // In a real implementation, you would open a modal with video player
+        // const modal = document.createElement('div');
+        // modal.className = 'video-modal';
+        // modal.innerHTML = `
+        //   <div class="video-modal-content">
+        //     <button class="video-modal-close">&times;</button>
+        //     <iframe src="${videoUrl}" frameborder="0" allowfullscreen></iframe>
+        //   </div>
+        // `;
+        // document.body.appendChild(modal);
+      }
+
+      // Initialize on DOM load
+      document.addEventListener('DOMContentLoaded', initializeGallery);
+    </script>
+
+  </div><!-- Body inner end -->
+</body>
+</html>

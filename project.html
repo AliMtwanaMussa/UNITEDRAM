@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Projects - United Ram Construction Company LTD</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Construction Html5 Template">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="author" content="Themefisher">
+  <meta name="generator" content="Themefisher Constra HTML Template v1.0">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="plugins/animate-css/animate.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="plugins/colorbox/colorbox.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+  <!-- Icon Font Stylesheet -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Customized Bootstrap Stylesheet -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+  
+  <style>
+    /* Custom Styles for Projects Page */
+    .project-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 40px;
+      gap: 10px;
+    }
+    
+    .filter-btn {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .filter-btn:hover::before {
+      left: 100%;
+    }
+    
+    .filter-btn:hover, .filter-btn.active {
+      background: #ff8a00;
+      color: white;
+      border-color: #ff8a00;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .project-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,138,0,0.1) 0%, rgba(255,138,0,0) 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .project-card:hover::before {
+      opacity: 1;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .project-card-img {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .project-card-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      z-index: 1;
+    }
+    
+    .project-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    
+    .project-card:hover .project-card-img img {
+      transform: scale(1.15);
+    }
+    
+    .project-card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 2;
+    }
+    
+    .project-card:hover .project-card-overlay {
+      opacity: 1;
+    }
+    
+    .view-project-btn {
+      background: #ff8a00;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    
+    .project-card:hover .view-project-btn {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .view-project-btn:hover {
+      background: #e67e00;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(230, 126, 0, 0.4);
+    }
+    
+    .project-card-content {
+      padding: 25px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .project-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #333;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .project-card-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: #ff8a00;
+      transition: width 0.3s ease;
+    }
+    
+    .project-card:hover .project-card-title::after {
+      width: 80px;
+    }
+    
+    .project-card-category {
+      color: #ff8a00;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: block;
+      background: rgba(255, 138, 0, 0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    
+    .project-card-excerpt {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .project-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+    
+    .project-card-date {
+      color: #888;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .project-card-status {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-weight: 600;
+    }
+    
+    .status-completed {
+      background: rgba(76, 175, 80, 0.1);
+      color: #4CAF50;
+    }
+    
+    .status-progress {
+      background: rgba(33, 150, 243, 0.1);
+      color: #2196F3;
+    }
+    
+    .status-proposed {
+      background: rgba(255, 152, 0, 0.1);
+      color: #FF9800;
+    }
+    
+    /* Project Detail View */
+    .project-detail {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .project-detail-header {
+      margin-bottom: 30px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .back-to-projects {
+      background: #f5f5f5;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-to-projects:hover {
+      background: #ff8a00;
+      color: white;
+      transform: translateX(-5px);
+    }
+    
+    .project-detail-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #333;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .project-detail-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #ff8a00;
+      border-radius: 2px;
+    }
+    
+    .project-detail-category {
+      color: #ff8a00;
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 20px;
+      display: block;
+      background: rgba(255, 138, 0, 0.1);
+      padding: 8px 20px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+    
+    .project-detail-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+    
+    .project-detail-main {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .project-detail-image {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    
+    .project-detail-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .project-detail-image:hover img {
+      transform: scale(1.03);
+    }
+    
+    .project-detail-description {
+      line-height: 1.8;
+      color: #555;
+      font-size: 16px;
+    }
+    
+    .project-highlights {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    
+    .project-highlights h4 {
+      color: #ff8a00;
+      margin-bottom: 10px;
+    }
+    
+    .project-highlights ul {
+      padding-left: 20px;
+    }
+    
+    .project-highlights li {
+      margin-bottom: 8px;
+    }
+    
+    .project-detail-sidebar {
+      background: #f9f9f9;
+      padding: 30px;
+      border-radius: 15px;
+      height: fit-content;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .project-info-item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .project-info-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .project-info-label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .project-info-label i {
+      color: #ff8a00;
+      width: 20px;
+    }
+    
+    .project-info-value {
+      color: #666;
+      padding-left: 28px;
+    }
+    
+    .project-gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .project-gallery-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .project-gallery-thumb::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 138, 0, 0);
+      transition: background 0.3s ease;
+    }
+    
+    .project-gallery-thumb:hover::after {
+      background: rgba(255, 138, 0, 0.2);
+    }
+    
+    .project-gallery-thumb:hover {
+      transform: scale(1.05);
+    }
+    
+    .project-gallery-thumb img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: #ff8a00;
+    }
+    
+    .section-sub-title {
+      color: #666;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .col-12{
+      text-align: center;
+    }
+    
+    /* Animation for cards on load */
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .project-card {
+      animation: cardFadeIn 0.6s ease forwards;
+      opacity: 0;
+    }
+    
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.2s; }
+    .project-card:nth-child(3) { animation-delay: 0.3s; }
+    .project-card:nth-child(4) { animation-delay: 0.4s; }
+    .project-card:nth-child(5) { animation-delay: 0.5s; }
+    .project-card:nth-child(6) { animation-delay: 0.6s; }
+    .project-card:nth-child(7) { animation-delay: 0.7s; }
+    .project-card:nth-child(8) { animation-delay: 0.8s; }
+    .project-card:nth-child(9) { animation-delay: 0.9s; }
+    .project-card:nth-child(10) { animation-delay: 1.0s; }
+    .project-card:nth-child(11) { animation-delay: 1.1s; }
+    .project-card:nth-child(12) { animation-delay: 1.2s; }
+    
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .project-detail-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .projects-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .project-filter {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+      }
+      
+      .project-detail-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="body-inner">
+
+    <!-- Topbar Start -->
+    <div class="container-fluid topbar px-0 d-none d-lg-block">
+      <div class="container px-0">
+        <div class="row gx-0 align-items-center" style="height: 45px;">
+          <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+            <div class="d-flex flex-wrap">
+              <a href="#" class="text-top me-4"><i class="fas fa-map-marker-alt text-primary me-2"></i>Mchina Mwanzo</a>
+              <a href="#" class="text-muted me-4"><i class="fas fa-phone-alt text-primary me-2"></i> +255 777 505 033</a>
+              <a href="#" class="text-muted me-0"><i class="fas fa-envelope text-primary me-2"></i>info@unitedram.com</a>
+            </div>
+          </div>
+          <div class="col-lg-4 text-center text-lg-end">
+            <div class="d-flex align-items-center justify-content-end">
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-facebook-f text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-twitter text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-3"><i class="fab fa-instagram text-white"></i></a>
+              <a href="#" class="btn btn-primary btn-square rounded-circle nav-fill me-0"><i class="fab fa-linkedin-in text-white"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid sticky-top px-0">
+      <div class="position-absolute bg-dark" style="left: 0; top: 0; width: 100%; height: 100%;"></div>
+      <div class="container px-0">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-white py-3 px-4">
+          <a href="index.html" class="navbar-brand p-0">
+            <img src="img/logo.png" alt="Logo" style="width: 200px; height: 50px;">
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Home</a>
+              <a href="about.html" class="nav-item nav-link">About</a>
+              <a href="service.html" class="nav-item nav-link">Services</a>
+              <a href="project.html" class="nav-item nav-link active">Projects</a>
+              <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                <div class="dropdown-menu m-0">
+                  <a href="gallery.html" class="dropdown-item">Our Gallery</a>
+                  <a href="team.html" class="dropdown-item">Our Team</a>
+                  <a href="404.html" class="dropdown-item">404 Page</a>
+                </div>
+              </div>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+            <div class="d-flex align-items-center flex-nowrap pt-xl-0">
+              <button class="btn btn-primary btn-md-square mx-2" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search"></i></button>
+              <a href="#" class="btn btn-primary rounded-pill text-white py-2 px-4 ms-2 flex-wrap flex-sm-shrink-0">Start With Us</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- Navbar & Hero End -->
+
+    <!-- Modal Search Start -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h4 class="modal-title mb-0" id="exampleModalLabel">Search by keyword</h4>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body d-flex align-items-center">
+            <div class="input-group w-75 mx-auto d-flex">
+              <input type="search" class="form-control p-3" placeholder="keywords" aria-describedby="search-icon-1">
+              <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Search End -->
+
+    <!-- Header Start -->
+    <div class="container-fluid bg-breadcrumb">
+      <div class="bg-breadcrumb-single"></div>
+      <div class="container text-center py-5" style="max-width: 900px;">
+        <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Projects</h4>
+        <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="#">Pages</a></li>
+          <li class="breadcrumb-item active text-primary">Projects</li>
+        </ol>    
+      </div>
+    </div>
+    <!-- Header End -->
+
+    <!-- Main Container -->
+    <section id="main-container" class="main-container">
+      <div class="container">
+        <div class="col-12">
+          <h2 class="section-title">OUR PROJECTS</h2>
+          <h3 class="section-sub-title">We're Here to Help With Your Construction Needs</h3>
+        </div>
+        
+        <!-- Project Filter -->
+        <div class="project-filter">
+          <button class="filter-btn active" data-filter="all">Show All</button>
+          <button class="filter-btn" data-filter="education">Education</button>
+          <button class="filter-btn" data-filter="government">Government</button>
+          <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="healthcare">Healthcare/Livestock</button>
+          <button class="filter-btn" data-filter="residential">Residential</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+          <!-- Projects will be loaded dynamically by JavaScript -->
+        </div>
+
+        <!-- Project Detail View (Initially Hidden) -->
+        <div class="project-detail" id="project-detail">
+          <div class="project-detail-header">
+            <button class="back-to-projects" id="back-to-projects">
+              <i class="fas fa-arrow-left"></i> Back to Projects
+            </button>
+            <h2 class="project-detail-title" id="detail-title">Project Title</h2>
+            <span class="project-detail-category" id="detail-category">Category</span>
+          </div>
+
+          <div class="project-detail-content">
+            <div class="project-detail-main">
+              <div class="project-detail-image">
+                <img id="detail-main-image" src="" alt="Project Image">
+              </div>
+              
+              <div class="project-detail-description">
+                <p id="detail-description">Project description will appear here.</p>
+                
+                <div class="project-highlights" id="detail-highlights">
+                  <h4>Project Highlights</h4>
+                  <ul id="highlight-list">
+                    <!-- Highlights will be added here dynamically -->
+                  </ul>
+                </div>
+                
+                <h4>Project Gallery</h4>
+                <div class="project-gallery-thumbs" id="detail-gallery">
+                  <!-- Gallery thumbnails will be added here dynamically -->
+                </div>
+              </div>
+            </div>
+            
+            <div class="project-detail-sidebar">
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-user-tie"></i> Client
+                </span>
+                <span class="project-info-value" id="detail-client">Client Name</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-drafting-compass"></i> Architect
+                </span>
+                <span class="project-info-value" id="detail-architect">Architect Name</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-map-marker-alt"></i> Location
+                </span>
+                <span class="project-info-value" id="detail-location">Project Location</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="far fa-calendar-alt"></i> Start Date
+                </span>
+                <span class="project-info-value" id="detail-start-date">Project Start Date</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="far fa-calendar-alt"></i> End Date
+                </span>
+                <span class="project-info-value" id="detail-end-date">Project End Date</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-tasks"></i> Status
+                </span>
+                <span class="project-info-value" id="detail-status">Project Status</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-arrows-alt"></i> Size/Area
+                </span>
+                <span class="project-info-value" id="detail-size">Project Size</span>
+              </div>
+              
+              <div class="project-info-item">
+                <span class="project-info-label">
+                  <i class="fas fa-calendar-check"></i> Year Completed
+                </span>
+                <span class="project-info-value" id="detail-year">Year Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+      <div class="container py-5">
+        <div class="row g-5">
+          <!-- Newsletter -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Newsletter</h4>
+              <p class="mb-3">
+                Subscribe to receive updates on our latest construction projects,
+                services, and company news.
+              </p>
+              <div class="position-relative mx-auto rounded-pill">
+                <input class="form-control rounded-pill w-100 py-3 ps-4 pe-5"
+                       type="text" placeholder="Enter your email">
+                <button type="button"
+                        class="btn btn-primary rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2">
+                  Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explore -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Explore</h4>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Home</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> About Us</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Our Services</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Latest Projects</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Testimonials</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> FAQs</a>
+              <a href="#"><i class="fas fa-angle-right me-2"></i> Contact Us</a>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item d-flex flex-column">
+              <h4 class="text-white mb-4">Contact Info</h4>
+              <a href="#">
+                <i class="fa fa-map-marker-alt me-2"></i>
+                Mchina Mwanzo – Kidundo 
+              </a>
+              <a href="mailto:info@unitedram.com">
+                <i class="fas fa-envelope me-2"></i>
+                info@unitedram.com
+              </a>
+              <a href="tel:+255777412337">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 412 337
+              </a>
+              <a href="tel:+255777505033">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 505 033
+              </a>
+              <a href="tel:+255777988498" class="mb-3">
+                <i class="fas fa-phone me-2"></i>
+                +255 777 988 498
+              </a>
+              <div class="d-flex align-items-center">
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-instagram"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-2" href="#">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a class="btn btn-light btn-md-square me-0" href="#">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Post / Projects -->
+          <div class="col-md-6 col-lg-6 col-xl-3">
+            <div class="footer-item-post d-flex flex-column">
+              <h4 class="text-white mb-4">Recent Projects</h4>
+              <div class="d-flex flex-column mb-3">
+                <p class="text-uppercase text-primary mb-2">Construction</p>
+                <a href="#" class="text-body">
+                  Commercial & Residential Building Projects
+                </a>
+              </div>
+              <div class="d-flex flex-column mb-3">
+                <p class="text-uppercase text-primary mb-2">Civil Works</p>
+                <a href="#" class="text-body">
+                  Road, Renovation & Infrastructure Works
+                </a>
+              </div>
+              <div class="footer-btn text-start">
+                <a href="#" class="btn btn-light rounded-pill px-4">
+                  View All Projects <i class="fa fa-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+        
+    <!-- Copyright Start -->
+    <div class="container-fluid copyright py-4">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-a text-center text-md-start mb-md-0">
+            <span class="text-body"><a href="#" class="border-bottom text-primary"><i class="fas fa-copyright text-light me-2"></i>united ram</a>, All right reserved.</span>
+          </div>
+          <div class="col-md-a text-center text-md-end text-body">
+            Designed By <a class="border-bottom text-primary" href="https://htmlcodex.com">HTML Codex</a> 
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Copyright End -->
+
+    <!-- Javascript Files -->
+    <script src="plugins/jQuery/jquery.min.js"></script>
+    <script src="plugins/bootstrap/bootstrap.min.js" defer></script>
+    <script src="plugins/slick/slick.min.js"></script>
+    <script src="plugins/slick/slick-animation.min.js"></script>
+    <script src="plugins/colorbox/jquery.colorbox.js"></script>
+    <script src="plugins/shuffle/shuffle.min.js" defer></script>
+
+    <!-- Template custom -->
+    <script src="js/script.js"></script>
+
+    <script>
+      // Project data - ALL 12 PROJECTS
+      const projectsData = {
+        "project1": {
+          id: "project1",
+          title: "PROPOSED REHABILITATION OF ANIMAL KARANTEEN AT GANDO NZI WENGI PEMBA",
+          category: "Healthcare/Livestock, Government",
+          description: "The contract consisting of construction of paddocks, animal dip, offloading, loading and renovation of office buildings including plumbing, electrical and CCTV installations. This project aims to rehabilitate and upgrade the existing animal quarantine facility to meet modern standards for livestock health and safety. The facility will serve as a critical checkpoint for animal health monitoring and disease prevention in the region.",
+          client: "MINISTRY OF AGRICULTURE, IRRIGATION, NATURAL RESOURCES AND LIVESTOCK",
+          architect: "Not specified",
+          location: "Gando Nzi Wengi – Pemba",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Not specified",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-1.png",
+          highlights: [
+            "Construction of paddocks for animal holding",
+            "Animal dip facility installation",
+            "Offloading and loading areas",
+            "Renovation of office buildings",
+            "Complete plumbing works",
+            "Electrical installations",
+            "CCTV security system"
+          ],
+          gallery: [
+            "img/card-1.png",
+            "img/card-2.jpg",
+            "img/card-3.jpg"
+          ]
+        },
+        "project2": {
+          id: "project2",
+          title: "PROPOSED REHABILITATION OF ANIMAL KARANTEEN AT KISAKASAKA",
+          category: "Healthcare/Livestock, Government",
+          description: "The contract consisting of construction of paddocks, animal dip, offloading, loading and renovation of office buildings including plumbing, electrical and CCTV installations. This project involves the comprehensive rehabilitation of the Kisakasaka animal quarantine facility to enhance its capacity for handling livestock imports and exports while ensuring proper disease control measures are in place.",
+          client: "MINISTRY OF AGRICULTURE, IRRIGATION, NATURAL RESOURCES AND LIVESTOCK",
+          architect: "Not specified",
+          location: "Kisakasaka",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Not specified",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-2.jpg",
+          highlights: [
+            "Construction of modern paddocks",
+            "Animal dip facility construction",
+            "Loading and offloading infrastructure",
+            "Office building renovation",
+            "Complete plumbing system",
+            "Electrical wiring and fixtures",
+            "CCTV surveillance installation"
+          ],
+          gallery: [
+            "img/card-2.jpg",
+            "img/card-1.png",
+            "img/card-3.jpg"
+          ]
+        },
+        "project3": {
+          id: "project3",
+          title: "COMPLETION OF KIZIMKAZI SECONDARY SCHOOL",
+          category: "Education, Government",
+          description: "Completion of construction of first floor two classrooms at Kizimkazi both including plumbing, electrical and CCTV installations. This project involves the finalization of educational infrastructure to support the growing student population in the area, providing modern learning facilities with necessary utilities and security systems.",
+          client: "MINISTRY OF EDUCATION AND VOCATIONAL TRAINING",
+          architect: "AE&Q CONSULTING LIMITED",
+          location: "Kizimkazi – Zanzibar",
+          startDate: "01/09/2024",
+          endDate: "01/03/2025",
+          status: "In Progress",
+          size: "Not specified",
+          yearCompleted: "01/03/2025",
+          mainImage: "img/card-3.jpg",
+          highlights: [
+            "Completion of first floor construction",
+            "Two additional classrooms",
+            "Complete plumbing works",
+            "Electrical installations",
+            "CCTV security system",
+            "Modern educational facilities"
+          ],
+          gallery: [
+            "img/card-3.jpg",
+            "img/card-4.jpg",
+            "img/card-1.png"
+          ]
+        },
+        "project4": {
+          id: "project4",
+          title: "CONSTRUCTION OF TUNGUU SECONDARY SCHOOL",
+          category: "Education, Government",
+          description: "New construction of Tunguu Secondary School to provide quality education infrastructure for the local community. The project includes complete building construction with all necessary facilities for modern education.",
+          client: "MINISTRY OF EDUCATION AND VOCATIONAL TRAINING",
+          architect: "Not specified",
+          location: "Tunguu",
+          startDate: "01/09/2024",
+          endDate: "01/03/2025",
+          status: "In Progress",
+          size: "Not specified",
+          yearCompleted: "01/03/2025",
+          mainImage: "img/card-4.jpg",
+          highlights: [
+            "Complete school construction",
+            "Modern classrooms",
+            "Administrative offices",
+            "Sanitary facilities",
+            "Electrical installations",
+            "Plumbing works"
+          ],
+          gallery: [
+            "img/card-4.jpg",
+            "img/card-3.jpg",
+            "img/card-2.jpg"
+          ]
+        },
+        "project5": {
+          id: "project5",
+          title: "CONSTRUCTION OF 127 NEW CLASS ROOM ON SOUTH REGIONAL PEMBA",
+          category: "Education, Government",
+          description: "The contract consisting construction of 127 New classrooms, offices, laboratory, library and toilets with inclusion of plumbing work, electrical and CCTV installations. This massive educational infrastructure project aims to significantly expand educational capacity in the South Region of Pemba, providing modern learning facilities for thousands of students.",
+          client: "MINISTRY OF EDUCATION AND VOCATIONAL TRAINING",
+          architect: "AE&Q CONSULTING LIMITED",
+          location: "SOUTH REGIONAL PEMBA",
+          startDate: "01/09/2024",
+          endDate: "01/03/2025",
+          status: "In Progress",
+          size: "Large-scale (127 classrooms)",
+          yearCompleted: "01/03/2025",
+          mainImage: "img/card-5.jpg",
+          highlights: [
+            "127 new classrooms",
+            "Administrative offices",
+            "Laboratory facilities",
+            "Library construction",
+            "Toilet facilities",
+            "Complete plumbing system",
+            "Electrical installations",
+            "CCTV security"
+          ],
+          gallery: [
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg"
+          ]
+        },
+        "project6": {
+          id: "project6",
+          title: "PROPOSED CONSTRUCTION SPORT AND BUSINESS FACILITIES AT BWENI PHASE II",
+          category: "Commercial, Infrastructure",
+          description: "At this project we are required to accomplish the construction of Swimming Pool, Fences, provision of Artificial Grass to Football Pitch, provision of Children Amusement Rides, provision and construction of Generator House, provision of CCTV and Boom Gates. This is the second phase of the Bweni development project focusing on recreational and business facilities.",
+          client: "ZANZIBAR SOCIAL SECURITY FUND (ZSSF)",
+          architect: "Y&P ARCHITECTS(T) LTD",
+          location: "ZSSF Mwbeni Estate – Zanzibar",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Not specified",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-6.jpg",
+          highlights: [
+            "Swimming pool construction",
+            "Perimeter fencing",
+            "Artificial grass football pitch",
+            "Children amusement rides",
+            "Generator house",
+            "CCTV surveillance system",
+            "Boom gates installation"
+          ],
+          gallery: [
+            "img/card-6.jpg",
+            "img/card-5.jpg",
+            "img/card-4.jpg"
+          ]
+        },
+        "project7": {
+          id: "project7",
+          title: "CONSTRUCTION OF HOSTEL AT KENGEJA TECHNICAL SECONDARY SCHOOL",
+          category: "Education, Residential",
+          description: "Construction of student hostel facilities at Kengeja Technical Secondary School to accommodate students from distant areas, providing safe and comfortable living quarters for enhanced learning experience.",
+          client: "MINISTRY OF EDUCATION AND VOCATIONAL TRAINING",
+          architect: "Not specified",
+          location: "Kengeja",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Not specified",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-7.jpg",
+          highlights: [
+            "Student accommodation facilities",
+            "Modern hostel rooms",
+            "Common areas",
+            "Sanitary facilities",
+            "Dining area",
+            "Study rooms"
+          ],
+          gallery: [
+            "img/card-7.jpg",
+            "img/card-6.jpg",
+            "img/card-5.jpg"
+          ]
+        },
+        "project8": {
+          id: "project8",
+          title: "CONSTRUCTION OF TWO STUDENT HOSTEL BUILDING AT ISLAMIC TEACHERS COLLEGE PEMBA",
+          category: "Education, Residential",
+          description: "Construction of two hostel buildings at Islamic Teachers College Pemba to provide accommodation for trainee teachers, supporting their education and training in comfortable living conditions.",
+          client: "MINISTRY OF EDUCATION AND VOCATIONAL TRAINING",
+          architect: "Not specified",
+          location: "Islamic Teachers College - Pemba",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Two buildings",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-2.jpg",
+          highlights: [
+            "Two hostel buildings",
+            "Student accommodation",
+            "Modern facilities",
+            "Common areas",
+            "Study rooms",
+            "Sanitary facilities"
+          ],
+          gallery: [
+            "img/card-2.jpg",
+            "img/card-3.jpg",
+            "img/card-4.jpg"
+          ]
+        },
+        "project9": {
+          id: "project9",
+          title: "PROPOSED CONSTRUCTION SPORT AND BUSINESS FACILITIES AT BWENI",
+          category: "Commercial, Infrastructure",
+          description: "Phase I of the Bweni sport and business facilities construction project. This phase includes initial infrastructure development for recreational and commercial activities in the area.",
+          client: "ZANZIBAR SOCIAL SECURITY FUND (ZSSF)",
+          architect: "Y&P ARCHITECTS(T) LTD",
+          location: "Bweni - Zanzibar",
+          startDate: "28/08/2023",
+          endDate: "24/04/2024",
+          status: "Completed",
+          size: "Not specified",
+          yearCompleted: "24/04/2024",
+          mainImage: "img/card-1.png",
+          highlights: [
+            "Sport facilities construction",
+            "Business facilities",
+            "Initial infrastructure",
+            "Land development",
+            "Basic utilities"
+          ],
+          gallery: [
+            "img/card-1.png",
+            "img/card-2.jpg",
+            "img/card-3.jpg"
+          ]
+        },
+        "project10": {
+          id: "project10",
+          title: "CONSTRUCTION OF ZSSF MALINDI CAR PARKING AT ZANZIBAR",
+          category: "Commercial, Infrastructure",
+          description: "The project is located at Malindi Zanzibar, in proposed parking area in Unguja. It comprises the construction of Multi stories Car parking building consisting of basement level, ground level and other two stories (B+G+2) with all associated works including electrical, plumbing and ICT. The major works is the steel works, concrete work. The total construction period of 12 months.",
+          client: "ZANZIBAR SOCIAL SECURITY FUND (ZSSF)",
+          architect: "OGM CONSULTANTS",
+          location: "Malindi – Zanzibar",
+          startDate: "18/04/2023",
+          endDate: "18/04/2024",
+          status: "Completed",
+          size: "Multi-story building (B+G+2)",
+          yearCompleted: "18/04/2024",
+          mainImage: "img/card-4.jpg",
+          highlights: [
+            "Multi-story car parking building",
+            "Basement level construction",
+            "Ground plus two levels",
+            "Steel works",
+            "Concrete work",
+            "Electrical installations",
+            "Plumbing works",
+            "ICT infrastructure"
+          ],
+          gallery: [
+            "img/card-4.jpg",
+            "img/card-5.jpg",
+            "img/card-6.jpg"
+          ]
+        },
+        "project11": {
+          id: "project11",
+          title: "PROPOSED CONSTRUCTION OF WAREHOUSE AT ZANZIBAR AIRPORT",
+          category: "Commercial, Infrastructure",
+          description: "Proposed Construction of warehouse which include sub structure (Strip footing, Foundation wall, Ground beam and oversite concrete bed) and Super structure (Walling, Plastering and painting). This warehouse will serve airport logistics and storage needs.",
+          client: "DREAM COMPANY LIMITED",
+          architect: "Not specified",
+          location: "Zanzibar Airport",
+          startDate: "Not specified",
+          endDate: "Not specified",
+          status: "Proposed",
+          size: "Not specified",
+          yearCompleted: "Not specified",
+          mainImage: "img/card-5.jpg",
+          highlights: [
+            "Warehouse construction",
+            "Strip footing foundation",
+            "Foundation walls",
+            "Ground beams",
+            "Oversite concrete bed",
+            "Superstructure walling",
+            "Plastering and painting"
+          ],
+          gallery: [
+            "img/card-5.jpg",
+            "img/card-6.jpg",
+            "img/card-7.jpg"
+          ]
+        },
+        "project12": {
+          id: "project12",
+          title: "CONSTRUCTION OF G+2 STUFF HOUSE AT TUNGUU",
+          category: "Residential, Commercial",
+          description: "We are constructing this house with total 8 rooms with 2 lodge. Outside of this house we put interlock and some area we put concretes. This staff accommodation facility provides housing for employees with modern amenities and outdoor improvements.",
+          client: "UNITED TRADES ENTERPRISES",
+          architect: "Not specified",
+          location: "Tunguu",
+          startDate: "Not specified",
+          endDate: "29/04/2023",
+          status: "Completed",
+          size: "G+2 building, 8 rooms, 2 lodge",
+          yearCompleted: "29/04/2023",
+          mainImage: "img/card-6.jpg",
+          highlights: [
+            "Ground plus two floors",
+            "8 rooms total",
+            "2 lodge rooms",
+            "Interlock paving outside",
+            "Concrete areas",
+            "Staff accommodation"
+          ],
+          gallery: [
+            "img/card-6.jpg",
+            "img/card-5.jpg",
+            "img/card-4.jpg"
+          ]
+        }
+      };
+
+      // DOM elements
+      const projectsGrid = document.getElementById('projects-grid');
+      const projectDetail = document.getElementById('project-detail');
+      const backToProjectsBtn = document.getElementById('back-to-projects');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      // Initialize projects grid
+      function initializeProjectsGrid() {
+        projectsGrid.innerHTML = '';
+        
+        Object.keys(projectsData).forEach((key, index) => {
+          const project = projectsData[key];
+          const projectCard = createProjectCard(project, index + 1);
+          projectsGrid.appendChild(projectCard);
+        });
+      }
+
+      // Create project card HTML
+      function createProjectCard(project, index) {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.setAttribute('data-category', project.category.toLowerCase());
+        card.setAttribute('data-id', project.id);
+        
+        // Determine status class
+        let statusClass = 'status-progress';
+        let statusText = project.status;
+        
+        if (project.status === 'Completed') {
+          statusClass = 'status-completed';
+        } else if (project.status === 'Proposed') {
+          statusClass = 'status-proposed';
+        }
+        
+        // Format date for display
+        const startDate = project.startDate !== 'Not specified' ? project.startDate : 'TBD';
+        const endDate = project.endDate !== 'Not specified' ? project.endDate : 'TBD';
+        
+        card.innerHTML = `
+          <div class="project-card-img">
+            <img src="${project.mainImage}" alt="${project.title}">
+            <div class="project-card-overlay">
+              <button class="view-project-btn" data-project="${project.id}">
+                <i class="fas fa-expand"></i> View Project
+              </button>
+            </div>
+          </div>
+          <div class="project-card-content">
+            <h3 class="project-card-title">${project.title}</h3>
+            <span class="project-card-category">${project.category}</span>
+            <p class="project-card-excerpt">${project.description.substring(0, 100)}...</p>
+            <div class="project-card-meta">
+              <span class="project-card-date">
+                <i class="far fa-calendar"></i> ${startDate} - ${endDate}
+              </span>
+              <span class="project-card-status ${statusClass}">${statusText}</span>
+            </div>
+          </div>
+        `;
+        
+        return card;
+      }
+
+      // Filter functionality
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Remove active class from all buttons
+          filterBtns.forEach(b => b.classList.remove('active'));
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          const filterValue = this.getAttribute('data-filter');
+          const projectCards = document.querySelectorAll('.project-card');
+          
+          projectCards.forEach(card => {
+            if (filterValue === 'all' || card.getAttribute('data-category').includes(filterValue.toLowerCase())) {
+              card.style.display = 'block';
+              // Add animation
+              card.style.animation = 'cardFadeIn 0.6s ease forwards';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // View project detail
+      function setupViewProjectButtons() {
+        document.addEventListener('click', function(e) {
+          if (e.target.closest('.view-project-btn')) {
+            e.preventDefault();
+            e.stopPropagation();
+            const btn = e.target.closest('.view-project-btn');
+            const projectId = btn.getAttribute('data-project');
+            showProjectDetail(projectId);
+          } else if (e.target.closest('.project-card')) {
+            const card = e.target.closest('.project-card');
+            // Only trigger if not clicking on view button
+            if (!e.target.closest('.view-project-btn')) {
+              const projectId = card.getAttribute('data-id');
+              showProjectDetail(projectId);
+            }
+          }
+        });
+      }
+
+      // Back to projects grid
+      backToProjectsBtn.addEventListener('click', function() {
+        projectDetail.style.display = 'none';
+        projectsGrid.style.display = 'grid';
+        // Scroll to top of projects
+        window.scrollTo({ top: projectsGrid.offsetTop - 100, behavior: 'smooth' });
+      });
+
+      // Function to show project details
+      function showProjectDetail(projectId) {
+        const project = projectsData[projectId];
+        
+        if (!project) return;
+        
+        // Update detail view with project data
+        document.getElementById('detail-title').textContent = project.title;
+        document.getElementById('detail-category').textContent = project.category;
+        document.getElementById('detail-description').textContent = project.description;
+        document.getElementById('detail-client').textContent = project.client;
+        document.getElementById('detail-architect').textContent = project.architect;
+        document.getElementById('detail-location').textContent = project.location;
+        document.getElementById('detail-start-date').textContent = project.startDate;
+        document.getElementById('detail-end-date').textContent = project.endDate;
+        document.getElementById('detail-status').textContent = project.status;
+        document.getElementById('detail-size').textContent = project.size;
+        document.getElementById('detail-year').textContent = project.yearCompleted;
+        document.getElementById('detail-main-image').src = project.mainImage;
+        document.getElementById('detail-main-image').alt = project.title;
+        
+        // Update highlights
+        const highlightList = document.getElementById('highlight-list');
+        highlightList.innerHTML = '';
+        project.highlights.forEach(highlight => {
+          const li = document.createElement('li');
+          li.textContent = highlight;
+          highlightList.appendChild(li);
+        });
+        
+        // Update gallery
+        const galleryContainer = document.getElementById('detail-gallery');
+        galleryContainer.innerHTML = '';
+        
+        project.gallery.forEach((imgSrc, index) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'project-gallery-thumb';
+          thumb.innerHTML = `<img src="${imgSrc}" alt="Gallery Image ${index + 1}">`;
+          
+          thumb.addEventListener('click', function() {
+            document.getElementById('detail-main-image').src = imgSrc;
+          });
+          
+          galleryContainer.appendChild(thumb);
+        });
+        
+        // Show detail view and hide grid
+        projectsGrid.style.display = 'none';
+        projectDetail.style.display = 'block';
+        
+        // Scroll to top of detail view
+        window.scrollTo({ top: projectDetail.offsetTop - 100, behavior: 'smooth' });
+      }
+
+      // Initialize the page
+      document.addEventListener('DOMContentLoaded', function() {
+        initializeProjectsGrid();
+        setupViewProjectButtons();
+      });
+    </script>
+
+  </div><!-- Body inner end -->
+</body>
+</html>
